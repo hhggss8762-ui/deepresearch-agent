@@ -1,0 +1,631 @@
+{
+  "name": "ResearchBenchWithRefs",
+  "version": "v2_finance_heavy",
+  "description": "Finance-heavy research benchmark with curated references; designed for cross-page/cross-table style reasoning.",
+  "questions": [
+    {
+      "id": "finref_001",
+      "domain": "金融",
+      "query": "基于同一公司2024年年报，综合利润表、现金流量表与附注，判断利润增长是否主要来自经营改善还是一次性项目。",
+      "expected_topics": ["利润表", "现金流量表", "附注", "一次性损益", "经营现金流匹配"],
+      "ground_truth": {
+        "core_logic": "利润增长若与经营现金流同步改善且附注一次性损益占比低，更可能来自经营质量提升",
+        "risk_note": "若利润增长但经营现金流恶化，需警惕会计估计或一次性收益驱动"
+      },
+      "references": [
+        {
+          "ref_id": "finref_001_r1",
+          "title": "IFRS Financial Statements Presentation",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Users should assess performance using both statement-level metrics and note disclosures."
+        },
+        {
+          "ref_id": "finref_001_r2",
+          "title": "SEC Form 10-K Guide",
+          "url": "https://www.sec.gov/",
+          "source_type": "official",
+          "excerpt": "MD&A and footnotes provide context for unusual or non-recurring earnings components."
+        }
+      ]
+    },
+    {
+      "id": "finref_002",
+      "domain": "金融",
+      "query": "比较两家银行2024年净息差（NIM）变化，结合资产端收益率和负债端成本拆解变化来源，并给出可持续性判断。",
+      "expected_topics": ["净息差", "资产收益率", "负债成本", "存款竞争", "可持续性"],
+      "ground_truth": {
+        "core_logic": "NIM变化可分解为资产收益率上升与负债成本上升的净效应",
+        "risk_note": "高息揽储与同业负债占比上升会压缩未来净息差"
+      },
+      "references": [
+        {
+          "ref_id": "finref_002_r1",
+          "title": "Basel Committee Publications",
+          "url": "https://www.bis.org/bcbs/",
+          "source_type": "regulatory",
+          "excerpt": "Interest rate risk and funding profile materially affect bank earnings sustainability."
+        },
+        {
+          "ref_id": "finref_002_r2",
+          "title": "IMF Global Financial Stability Report",
+          "url": "https://www.imf.org/en/Publications/GFSR",
+          "source_type": "report",
+          "excerpt": "Funding cost shifts and duration mismatch can alter banking sector profitability."
+        }
+      ]
+    },
+    {
+      "id": "finref_003",
+      "domain": "金融",
+      "query": "分析保险公司投资收益提升对ROE的贡献，区分资产端估值回升与承保利润改善的相对作用。",
+      "expected_topics": ["ROE", "投资收益", "承保利润", "估值波动", "盈利质量"],
+      "ground_truth": {
+        "core_logic": "ROE提升需拆解投资收益与承保利润，单一依赖估值回升可持续性较弱",
+        "risk_note": "若综合成本率恶化，承保端压力可能抵消投资端收益"
+      },
+      "references": [
+        {
+          "ref_id": "finref_003_r1",
+          "title": "IAIS Insurance Core Principles",
+          "url": "https://www.iaisweb.org/",
+          "source_type": "regulatory",
+          "excerpt": "Insurance solvency and profitability should be evaluated across underwriting and investment channels."
+        },
+        {
+          "ref_id": "finref_003_r2",
+          "title": "IFRS 17 Overview",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "IFRS 17 changes insurance revenue and profit presentation, requiring careful comparability checks."
+        }
+      ]
+    },
+    {
+      "id": "finref_004",
+      "domain": "金融",
+      "query": "评估券商两融业务扩张对盈利与风险资本占用的影响，结合风险披露与资本充足信息给出审慎结论。",
+      "expected_topics": ["两融业务", "风险资本占用", "资本充足", "杠杆风险", "盈利弹性"],
+      "ground_truth": {
+        "core_logic": "两融扩张提升利息收入，但同步抬升风险敞口与资本约束",
+        "risk_note": "市场波动放大时保证金与质押风险可能快速暴露"
+      },
+      "references": [
+        {
+          "ref_id": "finref_004_r1",
+          "title": "IOSCO Publications",
+          "url": "https://www.iosco.org/",
+          "source_type": "regulatory",
+          "excerpt": "Broker-dealer leverage and margining practices are critical to resilience under stress."
+        },
+        {
+          "ref_id": "finref_004_r2",
+          "title": "BIS Market-Based Finance Reports",
+          "url": "https://www.bis.org/",
+          "source_type": "report",
+          "excerpt": "Leverage cycles in securities financing can amplify systemic fragility."
+        }
+      ]
+    },
+    {
+      "id": "finref_005",
+      "domain": "金融",
+      "query": "从跨境资金流和汇率弹性角度，分析美联储政策变化对新兴市场股债资产的分化影响。",
+      "expected_topics": ["美联储政策", "跨境资金流", "汇率弹性", "股债分化", "风险偏好"],
+      "ground_truth": {
+        "core_logic": "美元流动性与风险偏好共同决定新兴市场资产表现分化",
+        "risk_note": "外债久期短、经常账户脆弱经济体更易受冲击"
+      },
+      "references": [
+        {
+          "ref_id": "finref_005_r1",
+          "title": "Federal Reserve Monetary Policy",
+          "url": "https://www.federalreserve.gov/monetarypolicy.htm",
+          "source_type": "official",
+          "excerpt": "Policy path expectations shape global financing conditions and risk sentiment."
+        },
+        {
+          "ref_id": "finref_005_r2",
+          "title": "IMF WEO Database",
+          "url": "https://www.imf.org/en/Publications/WEO/weo-database",
+          "source_type": "data",
+          "excerpt": "External balances and debt structures are key vulnerability indicators in emerging markets."
+        }
+      ]
+    },
+    {
+      "id": "finref_006",
+      "domain": "金融",
+      "query": "比较比特币现货ETF与黄金ETF在机构组合中的风险对冲属性，结合回撤与波动指标形成建议。",
+      "expected_topics": ["比特币ETF", "黄金ETF", "回撤", "波动", "风险对冲"],
+      "ground_truth": {
+        "core_logic": "黄金更偏传统避险，BTCETF风险收益弹性更高但波动显著",
+        "risk_note": "极端市场情境下相关性结构可能漂移"
+      },
+      "references": [
+        {
+          "ref_id": "finref_006_r1",
+          "title": "SEC Spot Bitcoin ETP Filings",
+          "url": "https://www.sec.gov/",
+          "source_type": "official",
+          "excerpt": "Spot bitcoin ETP approvals introduced regulated access channels for institutional investors."
+        },
+        {
+          "ref_id": "finref_006_r2",
+          "title": "World Gold Council Gold ETF Data",
+          "url": "https://www.gold.org/goldhub/data/gold-etfs",
+          "source_type": "industry",
+          "excerpt": "Gold ETF flow and holdings provide signals for macro risk hedging behavior."
+        }
+      ]
+    },
+    {
+      "id": "finref_007",
+      "domain": "金融",
+      "query": "针对一家地产链企业，结合存货周转、预收款与经营现金流，判断其销售修复是否真实可持续。",
+      "expected_topics": ["存货周转", "预收款", "经营现金流", "销售修复", "持续性"],
+      "ground_truth": {
+        "core_logic": "销售修复需体现在回款质量与现金流改善，而非仅合同口径增长",
+        "risk_note": "预收款回落与现金流承压可能预示后续兑现风险"
+      },
+      "references": [
+        {
+          "ref_id": "finref_007_r1",
+          "title": "IFRS Revenue Recognition (IFRS 15)",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Revenue timing and contract liabilities require interpretation with cash metrics."
+        },
+        {
+          "ref_id": "finref_007_r2",
+          "title": "OECD Housing Market Reports",
+          "url": "https://www.oecd.org/housing/",
+          "source_type": "report",
+          "excerpt": "Real estate market adjustment often appears first in transactions and financing conditions."
+        }
+      ]
+    },
+    {
+      "id": "finref_008",
+      "domain": "金融",
+      "query": "分析消费金融平台资产质量变化，结合逾期迁徙率、拨备覆盖率和放款增速判断风险是否前置暴露。",
+      "expected_topics": ["逾期迁徙率", "拨备覆盖率", "放款增速", "资产质量", "风险前置"],
+      "ground_truth": {
+        "core_logic": "高增长叠加迁徙率恶化通常意味着未来信用成本上升",
+        "risk_note": "拨备覆盖改善若滞后于风险暴露，安全边际有限"
+      },
+      "references": [
+        {
+          "ref_id": "finref_008_r1",
+          "title": "IFRS 9 Expected Credit Loss",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Forward-looking credit loss provisioning should align with portfolio risk migration."
+        },
+        {
+          "ref_id": "finref_008_r2",
+          "title": "BIS Credit Risk Publications",
+          "url": "https://www.bis.org/",
+          "source_type": "report",
+          "excerpt": "Rapid credit expansion often precedes increases in non-performing exposures."
+        }
+      ]
+    },
+    {
+      "id": "finref_009",
+      "domain": "金融",
+      "query": "评估一家制造业龙头的海外扩产是否提升股东价值，需结合资本开支、自由现金流与资产回报率。",
+      "expected_topics": ["资本开支", "自由现金流", "ROA/ROIC", "海外扩产", "价值创造"],
+      "ground_truth": {
+        "core_logic": "扩产有效性取决于新增回报是否覆盖资本成本",
+        "risk_note": "若资本开支高增但自由现金流持续为负，需警惕回收周期拉长"
+      },
+      "references": [
+        {
+          "ref_id": "finref_009_r1",
+          "title": "Damodaran Corporate Finance Notes",
+          "url": "https://pages.stern.nyu.edu/~adamodar/",
+          "source_type": "academic",
+          "excerpt": "Value creation requires return on invested capital above weighted average cost of capital."
+        },
+        {
+          "ref_id": "finref_009_r2",
+          "title": "OECD Global Investment Trends",
+          "url": "https://www.oecd.org/investment/",
+          "source_type": "report",
+          "excerpt": "Cross-border investment outcomes depend on financing costs, demand certainty, and execution quality."
+        }
+      ]
+    },
+    {
+      "id": "finref_010",
+      "domain": "金融",
+      "query": "从分部披露角度评估科技公司“云业务高增长”说法，核对收入结构、毛利率与资本化研发影响。",
+      "expected_topics": ["分部披露", "云业务", "毛利率", "资本化研发", "口径一致性"],
+      "ground_truth": {
+        "core_logic": "分部增长需与利润率及现金流口径一致，避免单一收入叙事偏差",
+        "risk_note": "资本化研发上升可能抬高当期利润而推迟成本确认"
+      },
+      "references": [
+        {
+          "ref_id": "finref_010_r1",
+          "title": "IAS 38 Intangible Assets",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Capitalized development costs affect timing of expense recognition and reported earnings."
+        },
+        {
+          "ref_id": "finref_010_r2",
+          "title": "SEC Segment Reporting Guidance",
+          "url": "https://www.sec.gov/",
+          "source_type": "official",
+          "excerpt": "Segment disclosures should enable users to assess operating performance consistency."
+        }
+      ]
+    },
+    {
+      "id": "finref_011",
+      "domain": "金融",
+      "query": "比较两家新能源车企业的现金消耗速度与融资依赖度，评估未来12个月流动性风险。",
+      "expected_topics": ["现金消耗", "融资依赖", "流动性风险", "资本市场窗口", "再融资能力"],
+      "ground_truth": {
+        "core_logic": "现金跑道长度与再融资可得性共同决定短期生存约束",
+        "risk_note": "若经营现金流持续为负且债务集中到期，流动性风险显著提升"
+      },
+      "references": [
+        {
+          "ref_id": "finref_011_r1",
+          "title": "IFRS Statement of Cash Flows (IAS 7)",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Cash flow information helps assess liquidity, solvency, and financial adaptability."
+        },
+        {
+          "ref_id": "finref_011_r2",
+          "title": "S&P Corporate Liquidity Risk Insights",
+          "url": "https://www.spglobal.com/ratings/",
+          "source_type": "industry",
+          "excerpt": "Near-term maturities and negative free cash flow are central to liquidity assessments."
+        }
+      ]
+    },
+    {
+      "id": "finref_012",
+      "domain": "金融",
+      "query": "分析平台企业回购与分红政策变化，判断其资本配置是否由“扩张优先”转向“股东回报优先”。",
+      "expected_topics": ["回购", "分红", "资本配置", "股东回报", "增长阶段变化"],
+      "ground_truth": {
+        "core_logic": "现金回报政策持续性增强常反映增长阶段与资本开支策略变化",
+        "risk_note": "短期高回购若伴随基本面走弱，可能只是估值管理手段"
+      },
+      "references": [
+        {
+          "ref_id": "finref_012_r1",
+          "title": "SEC Share Repurchase Disclosure Rules",
+          "url": "https://www.sec.gov/",
+          "source_type": "official",
+          "excerpt": "Enhanced repurchase disclosure aims to improve transparency of buyback activity."
+        },
+        {
+          "ref_id": "finref_012_r2",
+          "title": "Harvard Corporate Payout Research",
+          "url": "https://corpgov.law.harvard.edu/",
+          "source_type": "academic",
+          "excerpt": "Payout policy often reflects lifecycle stage, investment opportunities, and governance incentives."
+        }
+      ]
+    },
+    {
+      "id": "finref_013",
+      "domain": "金融",
+      "query": "评估一家出口导向型企业在汇率波动下的业绩弹性，要求结合套保策略、外币负债与订单结构。",
+      "expected_topics": ["汇率弹性", "套期保值", "外币负债", "订单结构", "业绩波动"],
+      "ground_truth": {
+        "core_logic": "业绩弹性受自然对冲和金融对冲共同影响",
+        "risk_note": "套保比例与期限错配可能在剧烈波动时放大损益"
+      },
+      "references": [
+        {
+          "ref_id": "finref_013_r1",
+          "title": "IFRS 7 Financial Instruments Disclosures",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Entities should disclose risk exposures and hedging effects for market risks."
+        },
+        {
+          "ref_id": "finref_013_r2",
+          "title": "BIS FX Risk and Hedging Reports",
+          "url": "https://www.bis.org/",
+          "source_type": "report",
+          "excerpt": "Hedging program design critically affects earnings resilience to exchange-rate shocks."
+        }
+      ]
+    },
+    {
+      "id": "finref_014",
+      "domain": "金融",
+      "query": "从订单在手、产能利用率与库存结构三方面判断半导体公司景气回升是否已经确认。",
+      "expected_topics": ["订单在手", "产能利用率", "库存结构", "景气拐点", "验证链条"],
+      "ground_truth": {
+        "core_logic": "景气确认需订单、开工与库存同步改善",
+        "risk_note": "单一订单增长而库存去化缓慢，可能是结构性而非周期性修复"
+      },
+      "references": [
+        {
+          "ref_id": "finref_014_r1",
+          "title": "SEMI Industry Reports",
+          "url": "https://www.semi.org/",
+          "source_type": "industry",
+          "excerpt": "Capacity utilization and inventory trends are core indicators of semiconductor cycle turning points."
+        },
+        {
+          "ref_id": "finref_014_r2",
+          "title": "OECD Semiconductor Value Chain Notes",
+          "url": "https://www.oecd.org/",
+          "source_type": "report",
+          "excerpt": "Demand normalization and inventory correction timing vary across downstream segments."
+        }
+      ]
+    },
+    {
+      "id": "finref_015",
+      "domain": "金融",
+      "query": "分析公用事业公司高分红策略在高利率环境下的可持续性，结合债务期限结构和再融资成本评估。",
+      "expected_topics": ["高分红", "高利率", "债务期限结构", "再融资成本", "可持续性"],
+      "ground_truth": {
+        "core_logic": "分红可持续性依赖稳定现金流与可控再融资成本",
+        "risk_note": "短债占比高且利率上行会侵蚀股东分配能力"
+      },
+      "references": [
+        {
+          "ref_id": "finref_015_r1",
+          "title": "IFRS Borrowing Cost and Debt Notes",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Debt maturity and interest exposure disclosures are essential for payout sustainability analysis."
+        },
+        {
+          "ref_id": "finref_015_r2",
+          "title": "Moody's Utilities Credit Outlook",
+          "url": "https://www.moodys.com/",
+          "source_type": "industry",
+          "excerpt": "Rate-cycle sensitivity and refinancing pressure are key utility credit risk drivers."
+        }
+      ]
+    },
+    {
+      "id": "finref_016",
+      "domain": "金融",
+      "query": "评估一家医药公司并购后协同是否兑现，需跨页核对并购溢价、无形资产摊销与销售费用率变化。",
+      "expected_topics": ["并购溢价", "无形资产摊销", "销售费用率", "协同兑现", "并购后整合"],
+      "ground_truth": {
+        "core_logic": "协同兑现应在收入效率和费用结构中体现，且需扣除并购摊销影响",
+        "risk_note": "高溢价并购若协同缓慢，可能长期压制净利润质量"
+      },
+      "references": [
+        {
+          "ref_id": "finref_016_r1",
+          "title": "IFRS 3 Business Combinations",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Purchase price allocation and goodwill assumptions shape post-merger earnings profile."
+        },
+        {
+          "ref_id": "finref_016_r2",
+          "title": "PwC M&A Integration Insights",
+          "url": "https://www.pwc.com/",
+          "source_type": "industry",
+          "excerpt": "Integration execution quality determines whether projected synergies are realized."
+        }
+      ]
+    },
+    {
+      "id": "finref_017",
+      "domain": "金融",
+      "query": "比较三家消费品公司的渠道库存健康度，结合出货增速、终端动销与应收账款周转进行判断。",
+      "expected_topics": ["渠道库存", "出货增速", "终端动销", "应收周转", "去库存节奏"],
+      "ground_truth": {
+        "core_logic": "库存健康需出货与动销匹配并反映在回款效率上",
+        "risk_note": "若出货快于动销且应收周转恶化，存在渠道压货风险"
+      },
+      "references": [
+        {
+          "ref_id": "finref_017_r1",
+          "title": "IFRS Revenue and Receivables Guidance",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Revenue trends should be read alongside receivable quality and settlement patterns."
+        },
+        {
+          "ref_id": "finref_017_r2",
+          "title": "McKinsey Consumer Packaged Goods Analytics",
+          "url": "https://www.mckinsey.com/",
+          "source_type": "industry",
+          "excerpt": "Sell-in and sell-through divergence is a leading signal for channel stress."
+        }
+      ]
+    },
+    {
+      "id": "finref_018",
+      "domain": "金融",
+      "query": "评估一家电商平台“补贴换增长”策略的财务代价，要求拆解营销费用率、履约成本率与用户留存指标。",
+      "expected_topics": ["补贴策略", "营销费用率", "履约成本率", "用户留存", "盈利路径"],
+      "ground_truth": {
+        "core_logic": "补贴策略有效需体现在长期留存与单位经济改善",
+        "risk_note": "若费用率高企且留存改善有限，增长质量偏弱"
+      },
+      "references": [
+        {
+          "ref_id": "finref_018_r1",
+          "title": "Bain Customer Retention Research",
+          "url": "https://www.bain.com/",
+          "source_type": "industry",
+          "excerpt": "Retention-driven growth is generally more durable than pure acquisition-driven expansion."
+        },
+        {
+          "ref_id": "finref_018_r2",
+          "title": "SEC MD&A Disclosure Guidance",
+          "url": "https://www.sec.gov/",
+          "source_type": "official",
+          "excerpt": "Companies should discuss key drivers behind margin trends and operating leverage."
+        }
+      ]
+    },
+    {
+      "id": "finref_019",
+      "domain": "金融",
+      "query": "分析港口航运企业景气修复是否由运价短期反弹驱动，还是由供需结构改善驱动，并给出证据链。",
+      "expected_topics": ["运价", "供需结构", "船队运力", "景气持续性", "证据链"],
+      "ground_truth": {
+        "core_logic": "短期运价反弹不等于周期反转，需验证供需缺口是否实质收敛",
+        "risk_note": "新增运力集中投放会削弱反弹持续性"
+      },
+      "references": [
+        {
+          "ref_id": "finref_019_r1",
+          "title": "UNCTAD Review of Maritime Transport",
+          "url": "https://unctad.org/",
+          "source_type": "report",
+          "excerpt": "Freight markets are highly sensitive to fleet supply dynamics and trade route disruptions."
+        },
+        {
+          "ref_id": "finref_019_r2",
+          "title": "Clarksons Shipping Intelligence",
+          "url": "https://www.clarksons.net/",
+          "source_type": "industry",
+          "excerpt": "Orderbook and delivery schedules are critical for assessing medium-term freight balance."
+        }
+      ]
+    },
+    {
+      "id": "finref_020",
+      "domain": "金融",
+      "query": "评估一家地方城投平台再融资压力，综合有息负债结构、到期分布、现金覆盖与政策支持强度。",
+      "expected_topics": ["有息负债结构", "到期分布", "现金覆盖", "政策支持", "再融资压力"],
+      "ground_truth": {
+        "core_logic": "再融资压力取决于短期到期高峰与可动用流动性匹配程度",
+        "risk_note": "若滚续能力弱且现金覆盖不足，违约风险显著上升"
+      },
+      "references": [
+        {
+          "ref_id": "finref_020_r1",
+          "title": "IMF Fiscal Monitor",
+          "url": "https://www.imf.org/en/Publications/FM",
+          "source_type": "report",
+          "excerpt": "Subnational debt risks rise when refinancing needs exceed stable funding access."
+        },
+        {
+          "ref_id": "finref_020_r2",
+          "title": "World Bank Subnational Finance",
+          "url": "https://www.worldbank.org/",
+          "source_type": "report",
+          "excerpt": "Debt transparency and repayment capacity are central to local government financing risk."
+        }
+      ]
+    },
+    {
+      "id": "finref_021",
+      "domain": "金融",
+      "query": "针对一家能源企业，核对“增收不增利”成因，要求跨表拆解价差、税费、折旧与财务费用的贡献。",
+      "expected_topics": ["增收不增利", "价差", "税费", "折旧", "财务费用"],
+      "ground_truth": {
+        "core_logic": "利润未同步增长通常由成本端或费用端侵蚀引起，需做桥接拆解",
+        "risk_note": "高杠杆叠加利率上行会放大财务费用压力"
+      },
+      "references": [
+        {
+          "ref_id": "finref_021_r1",
+          "title": "IFRS Income Statement Analysis",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Bridge analysis helps reconcile revenue growth with net income outcomes."
+        },
+        {
+          "ref_id": "finref_021_r2",
+          "title": "IEA Energy Market Reports",
+          "url": "https://www.iea.org/",
+          "source_type": "report",
+          "excerpt": "Commodity price spreads and policy shifts can materially alter energy company margins."
+        }
+      ]
+    },
+    {
+      "id": "finref_022",
+      "domain": "金融",
+      "query": "评估一家通信运营商资本开支高峰期后的现金流拐点，结合折旧、ARPU与用户结构变化进行判断。",
+      "expected_topics": ["资本开支周期", "现金流拐点", "ARPU", "用户结构", "折旧周期"],
+      "ground_truth": {
+        "core_logic": "Capex回落与收入质量改善共同推动自由现金流拐点",
+        "risk_note": "若ARPU承压且用户结构恶化，现金流改善可能不及预期"
+      },
+      "references": [
+        {
+          "ref_id": "finref_022_r1",
+          "title": "GSMA Industry Reports",
+          "url": "https://www.gsma.com/",
+          "source_type": "industry",
+          "excerpt": "Telecom cash-flow profiles are tied to network investment cycles and monetization efficiency."
+        },
+        {
+          "ref_id": "finref_022_r2",
+          "title": "IFRS Cash Flow Statement (IAS 7)",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Operating, investing, and financing cash flow should be analyzed jointly over capex cycles."
+        }
+      ]
+    },
+    {
+      "id": "finref_023",
+      "domain": "金融",
+      "query": "比较三家医药流通企业的应收风险，跨页核对应收账款结构、坏账计提政策与经营现金转换率。",
+      "expected_topics": ["应收风险", "坏账计提", "现金转换率", "信用政策", "质量比较"],
+      "ground_truth": {
+        "core_logic": "应收质量要看账龄结构与回款效率，不能只看规模增长",
+        "risk_note": "宽松信用政策可能带来后续坏账与利润回撤"
+      },
+      "references": [
+        {
+          "ref_id": "finref_023_r1",
+          "title": "IFRS 9 Credit Loss Guidance",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Expected credit loss frameworks require forward-looking assessment of receivable risk."
+        },
+        {
+          "ref_id": "finref_023_r2",
+          "title": "WHO Supply Chain Financing Notes",
+          "url": "https://www.who.int/",
+          "source_type": "report",
+          "excerpt": "Healthcare distribution systems can face delayed settlement and reimbursement risks."
+        }
+      ]
+    },
+    {
+      "id": "finref_024",
+      "domain": "金融",
+      "query": "分析一家平台型金融科技公司利润率提升是否主要来自风险下降、资金成本下降还是会计口径变化。",
+      "expected_topics": ["利润率提升", "信用风险", "资金成本", "会计口径", "可持续性"],
+      "ground_truth": {
+        "core_logic": "利润率提升应拆分为风险成本、资金成本与会计影响三部分",
+        "risk_note": "口径变化驱动的利润改善持续性通常弱于经营改善"
+      },
+      "references": [
+        {
+          "ref_id": "finref_024_r1",
+          "title": "BIS Fintech Credit Reports",
+          "url": "https://www.bis.org/",
+          "source_type": "report",
+          "excerpt": "Fintech lending performance depends on underwriting quality, funding access, and macro stress."
+        },
+        {
+          "ref_id": "finref_024_r2",
+          "title": "IFRS Presentation and Disclosure",
+          "url": "https://www.ifrs.org/",
+          "source_type": "standard",
+          "excerpt": "Consistency in accounting presentation is necessary for trend comparability."
+        }
+      ]
+    }
+  ]
+}

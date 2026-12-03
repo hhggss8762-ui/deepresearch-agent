@@ -1,0 +1,16 @@
+﻿model:
+  backend: "openai"
+  backend_mapping:
+    solver: "openai"
+    planner: "openai"
+    summarizer: "openai"
+    judge: "openai"
+    red_agent: "openai"
+    blue_agent: "openai"
+    compressor: "openai"
+
+tools:
+  web_search:
+    enabled: true
+    mock_mode: false
+    backend: "bocha"

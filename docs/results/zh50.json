@@ -1,0 +1,1169 @@
+{
+  "benchmark_commit": "f2735b5c3636759c22f9e936c0232de8bf545b67",
+  "language": "zh",
+  "generator": "deepseek-v4.1-flash-1017",
+  "scorer": "gpt-5.6-sol",
+  "policy": {
+    "strict_judge_model": true,
+    "reader_retries": 1
+  },
+  "combined": {
+    "questions_scored": 50,
+    "race": {
+      "overall_score": 0.4993843696827088,
+      "comprehensiveness": 0.4709551243378828,
+      "insight": 0.5110291370190024,
+      "instruction_following": 0.50614147338586,
+      "readability": 0.5105340147497912
+    },
+    "fact": {
+      "counts": {
+        "supported": 813,
+        "unknown": 219,
+        "unsupported": 202,
+        "reader_failed": 424,
+        "extracted": 1741,
+        "deduplicated": 1669,
+        "reader_ok": 678,
+        "reader_urls": 910,
+        "eligible_questions": 46,
+        "missing_or_unmatched_url": 11,
+        "judgeable": 1015
+      },
+      "citation_accuracy": 0.8009852216748768,
+      "judgeable_fraction": 0.6081485919712403,
+      "effective_citations_per_all_tasks": 16.26,
+      "effective_citations_per_eligible_task": 17.67391304347826,
+      "reader_success": 0.7450549450549451
+    }
+  },
+  "per_question": [
+    {
+      "id": 1,
+      "topic": "Finance & Business",
+      "race": {
+        "comprehensiveness": 0.49408183970240105,
+        "insight": 0.5238805970149254,
+        "instruction_following": 0.5080475857242828,
+        "readability": 0.5357020840450973,
+        "overall_score": 0.513914548151232
+      },
+      "fact": {
+        "extracted": 31,
+        "deduplicated": 31,
+        "reader_urls": 22,
+        "reader_ok": 16,
+        "counts": {
+          "reader_failed": 8,
+          "supported": 13,
+          "unknown": 6,
+          "unsupported": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "topic": "Finance & Business",
+      "race": {
+        "comprehensiveness": 0.3482051282051283,
+        "insight": 0.44927757816680675,
+        "instruction_following": 0.4114002478314746,
+        "readability": 0.5220735785953178,
+        "overall_score": 0.42902710011942874
+      },
+      "fact": {
+        "extracted": 73,
+        "deduplicated": 62,
+        "reader_urls": 23,
+        "reader_ok": 22,
+        "counts": {
+          "unsupported": 11,
+          "reader_failed": 2,
+          "supported": 46,
+          "unknown": 3
+        }
+      }
+    },
+    {
+      "id": 3,
+      "topic": "Finance & Business",
+      "race": {
+        "comprehensiveness": 0.4517766497461929,
+        "insight": 0.5245608812146472,
+        "instruction_following": 0.5168788046485888,
+        "readability": 0.5264941466420209,
+        "overall_score": 0.5048220308694072
+      },
+      "fact": {
+        "extracted": 41,
+        "deduplicated": 39,
+        "reader_urls": 23,
+        "reader_ok": 15,
+        "counts": {
+          "supported": 16,
+          "reader_failed": 17,
+          "unsupported": 4,
+          "unknown": 2
+        }
+      }
+    },
+    {
+      "id": 4,
+      "topic": "Finance & Business",
+      "race": {
+        "comprehensiveness": 0.4724655819774718,
+        "insight": 0.4608865710560626,
+        "instruction_following": 0.56194081211287,
+        "readability": 0.5193220338983051,
+        "overall_score": 0.497599419639913
+      },
+      "fact": {
+        "extracted": 11,
+        "deduplicated": 11,
+        "reader_urls": 1,
+        "reader_ok": 0,
+        "counts": {
+          "reader_failed": 1,
+          "missing_or_unmatched_url": 10
+        }
+      }
+    },
+    {
+      "id": 5,
+      "topic": "Finance & Business",
+      "race": {
+        "comprehensiveness": 0.5094499294781382,
+        "insight": 0.526549985167606,
+        "instruction_following": 0.5290570175438597,
+        "readability": 0.5111311672683514,
+        "overall_score": 0.5207869071745892
+      },
+      "fact": {
+        "extracted": 46,
+        "deduplicated": 44,
+        "reader_urls": 22,
+        "reader_ok": 15,
+        "counts": {
+          "supported": 12,
+          "reader_failed": 16,
+          "unsupported": 14,
+          "unknown": 2
+        }
+      }
+    },
+    {
+      "id": 6,
+      "topic": "Finance & Business",
+      "race": {
+        "comprehensiveness": 0.4661237785016286,
+        "insight": 0.4797358150705494,
+        "instruction_following": 0.4548335974643424,
+        "readability": 0.48573127229488705,
+        "overall_score": 0.4694291736245317
+      },
+      "fact": {
+        "extracted": 32,
+        "deduplicated": 32,
+        "reader_urls": 20,
+        "reader_ok": 18,
+        "counts": {
+          "supported": 25,
+          "unknown": 2,
+          "unsupported": 3,
+          "reader_failed": 2
+        }
+      }
+    },
+    {
+      "id": 7,
+      "topic": "Finance & Business",
+      "race": {
+        "comprehensiveness": 0.480565371024735,
+        "insight": 0.5008517887563884,
+        "instruction_following": 0.5370675453047776,
+        "readability": 0.5176678445229681,
+        "overall_score": 0.5034831518654214
+      },
+      "fact": {
+        "extracted": 21,
+        "deduplicated": 21,
+        "reader_urls": 18,
+        "reader_ok": 14,
+        "counts": {
+          "unsupported": 2,
+          "supported": 11,
+          "unknown": 4,
+          "reader_failed": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "topic": "Science & Technology",
+      "race": {
+        "comprehensiveness": 0.4796334012219958,
+        "insight": 0.5096944770857814,
+        "instruction_following": 0.5060646900269542,
+        "readability": 0.5005977286312014,
+        "overall_score": 0.4991961313027737
+      },
+      "fact": {
+        "extracted": 30,
+        "deduplicated": 30,
+        "reader_urls": 23,
+        "reader_ok": 21,
+        "counts": {
+          "supported": 16,
+          "reader_failed": 5,
+          "unknown": 6,
+          "unsupported": 3
+        }
+      }
+    },
+    {
+      "id": 9,
+      "topic": "Science & Technology",
+      "race": {
+        "comprehensiveness": 0.45842843169220737,
+        "insight": 0.4808810033649434,
+        "instruction_following": 0.5108728030980042,
+        "readability": 0.4995014955134597,
+        "overall_score": 0.4851752948681067
+      },
+      "fact": {
+        "extracted": 22,
+        "deduplicated": 22,
+        "reader_urls": 10,
+        "reader_ok": 9,
+        "counts": {
+          "unknown": 15,
+          "supported": 5,
+          "unsupported": 1,
+          "reader_failed": 1
+        }
+      }
+    },
+    {
+      "id": 10,
+      "topic": "Science & Technology",
+      "race": {
+        "comprehensiveness": 0.49929636926540955,
+        "insight": 0.5113960113960114,
+        "instruction_following": 0.5260373155109996,
+        "readability": 0.537791601866252,
+        "overall_score": 0.5140868620753719
+      },
+      "fact": {
+        "extracted": 36,
+        "deduplicated": 35,
+        "reader_urls": 23,
+        "reader_ok": 15,
+        "counts": {
+          "supported": 17,
+          "reader_failed": 13,
+          "unsupported": 3,
+          "unknown": 2
+        }
+      }
+    },
+    {
+      "id": 11,
+      "topic": "Science & Technology",
+      "race": {
+        "comprehensiveness": 0.5488443759630199,
+        "insight": 0.4916169366297244,
+        "instruction_following": 0.5506621496766245,
+        "readability": 0.48939878013360444,
+        "overall_score": 0.5269304828231568
+      },
+      "fact": {
+        "extracted": 35,
+        "deduplicated": 31,
+        "reader_urls": 21,
+        "reader_ok": 13,
+        "counts": {
+          "supported": 8,
+          "unknown": 11,
+          "reader_failed": 11,
+          "unsupported": 1
+        }
+      }
+    },
+    {
+      "id": 12,
+      "topic": "Science & Technology",
+      "race": {
+        "comprehensiveness": 0.3976945244956772,
+        "insight": 0.5123152709359606,
+        "instruction_following": 0.4379084967320262,
+        "readability": 0.5073649754500819,
+        "overall_score": 0.47029603410827775
+      },
+      "fact": {
+        "extracted": 29,
+        "deduplicated": 29,
+        "reader_urls": 20,
+        "reader_ok": 14,
+        "counts": {
+          "reader_failed": 9,
+          "unsupported": 3,
+          "supported": 15,
+          "unknown": 2
+        }
+      }
+    },
+    {
+      "id": 13,
+      "topic": "Science & Technology",
+      "race": {
+        "comprehensiveness": 0.47841494845360827,
+        "insight": 0.51734917161613,
+        "instruction_following": 0.5217136150234742,
+        "readability": 0.5137732222934016,
+        "overall_score": 0.5062132132978739
+      },
+      "fact": {
+        "extracted": 22,
+        "deduplicated": 21,
+        "reader_urls": 10,
+        "reader_ok": 9,
+        "counts": {
+          "unsupported": 9,
+          "reader_failed": 7,
+          "supported": 4,
+          "unknown": 1
+        }
+      }
+    },
+    {
+      "id": 14,
+      "topic": "Science & Technology",
+      "race": {
+        "comprehensiveness": 0.32452830188679244,
+        "insight": 0.5275813295615275,
+        "instruction_following": 0.5108359133126935,
+        "readability": 0.5324024346580737,
+        "overall_score": 0.47522313513350384
+      },
+      "fact": {
+        "extracted": 66,
+        "deduplicated": 63,
+        "reader_urls": 22,
+        "reader_ok": 19,
+        "counts": {
+          "supported": 45,
+          "unsupported": 5,
+          "reader_failed": 5,
+          "missing_or_unmatched_url": 1,
+          "unknown": 7
+        }
+      }
+    },
+    {
+      "id": 15,
+      "topic": "Science & Technology",
+      "race": {
+        "comprehensiveness": 0.3232235701906413,
+        "insight": 0.43107769423558895,
+        "instruction_following": 0.45308123249299725,
+        "readability": 0.484266313348791,
+        "overall_score": 0.4166972865239225
+      },
+      "fact": {
+        "extracted": 35,
+        "deduplicated": 35,
+        "reader_urls": 24,
+        "reader_ok": 21,
+        "counts": {
+          "unknown": 4,
+          "supported": 23,
+          "unsupported": 3,
+          "reader_failed": 5
+        }
+      }
+    },
+    {
+      "id": 16,
+      "topic": "Software Development",
+      "race": {
+        "comprehensiveness": 0.47972232371209356,
+        "insight": 0.5392287234042553,
+        "instruction_following": 0.4843191742755062,
+        "readability": 0.5087661263645386,
+        "overall_score": 0.5015537175798733
+      },
+      "fact": {
+        "extracted": 24,
+        "deduplicated": 24,
+        "reader_urls": 16,
+        "reader_ok": 12,
+        "counts": {
+          "supported": 11,
+          "unsupported": 1,
+          "unknown": 8,
+          "reader_failed": 4
+        }
+      }
+    },
+    {
+      "id": 17,
+      "topic": "Software Development",
+      "race": {
+        "comprehensiveness": 0.4661538461538462,
+        "insight": 0.52046783625731,
+        "instruction_following": 0.5076495132127955,
+        "readability": 0.5207373271889401,
+        "overall_score": 0.5028941953248752
+      },
+      "fact": {
+        "extracted": 35,
+        "deduplicated": 35,
+        "reader_urls": 25,
+        "reader_ok": 23,
+        "counts": {
+          "unknown": 7,
+          "supported": 25,
+          "reader_failed": 2,
+          "unsupported": 1
+        }
+      }
+    },
+    {
+      "id": 18,
+      "topic": "Software Development",
+      "race": {
+        "comprehensiveness": 0.4947188124464745,
+        "insight": 0.5123018042646256,
+        "instruction_following": 0.5057532780305057,
+        "readability": 0.5060827250608273,
+        "overall_score": 0.5059815993551435
+      },
+      "fact": {
+        "extracted": 0,
+        "deduplicated": 0,
+        "reader_urls": 0,
+        "reader_ok": 0,
+        "counts": {}
+      }
+    },
+    {
+      "id": 19,
+      "topic": "Software Development",
+      "race": {
+        "comprehensiveness": 0.4466666666666666,
+        "insight": 0.47079037800687284,
+        "instruction_following": 0.47941176470588237,
+        "readability": 0.5131578947368421,
+        "overall_score": 0.4710835872735018
+      },
+      "fact": {
+        "extracted": 43,
+        "deduplicated": 38,
+        "reader_urls": 19,
+        "reader_ok": 18,
+        "counts": {
+          "supported": 24,
+          "unknown": 4,
+          "reader_failed": 4,
+          "unsupported": 6
+        }
+      }
+    },
+    {
+      "id": 20,
+      "topic": "Software Development",
+      "race": {
+        "comprehensiveness": 0.6053639846743295,
+        "insight": 0.5656270305393112,
+        "instruction_following": 0.6430352689704311,
+        "readability": 0.5519108280254776,
+        "overall_score": 0.5900488626790228
+      },
+      "fact": {
+        "extracted": 25,
+        "deduplicated": 25,
+        "reader_urls": 17,
+        "reader_ok": 15,
+        "counts": {
+          "supported": 16,
+          "unknown": 4,
+          "reader_failed": 3,
+          "unsupported": 2
+        }
+      }
+    },
+    {
+      "id": 21,
+      "topic": "Education & Jobs",
+      "race": {
+        "comprehensiveness": 0.4649446494464945,
+        "insight": 0.5267080745341615,
+        "instruction_following": 0.4821481262909413,
+        "readability": 0.4785877737822818,
+        "overall_score": 0.4898438698199442
+      },
+      "fact": {
+        "extracted": 28,
+        "deduplicated": 28,
+        "reader_urls": 19,
+        "reader_ok": 10,
+        "counts": {
+          "reader_failed": 15,
+          "supported": 10,
+          "unknown": 3
+        }
+      }
+    },
+    {
+      "id": 22,
+      "topic": "Education & Jobs",
+      "race": {
+        "comprehensiveness": 0.4525208784410765,
+        "insight": 0.5005865102639296,
+        "instruction_following": 0.484180790960452,
+        "readability": 0.5086943707633363,
+        "overall_score": 0.48378507907769314
+      },
+      "fact": {
+        "extracted": 0,
+        "deduplicated": 0,
+        "reader_urls": 0,
+        "reader_ok": 0,
+        "counts": {}
+      }
+    },
+    {
+      "id": 23,
+      "topic": "Education & Jobs",
+      "race": {
+        "comprehensiveness": 0.4632587859424921,
+        "insight": 0.46414030692139063,
+        "instruction_following": 0.5059834305001534,
+        "readability": 0.5051578618318225,
+        "overall_score": 0.479118698153469
+      },
+      "fact": {
+        "extracted": 34,
+        "deduplicated": 34,
+        "reader_urls": 19,
+        "reader_ok": 15,
+        "counts": {
+          "reader_failed": 8,
+          "supported": 19,
+          "unsupported": 5,
+          "unknown": 2
+        }
+      }
+    },
+    {
+      "id": 24,
+      "topic": "Education & Jobs",
+      "race": {
+        "comprehensiveness": 0.46616541353383467,
+        "insight": 0.5460030165912519,
+        "instruction_following": 0.5274566473988439,
+        "readability": 0.5415335463258786,
+        "overall_score": 0.5183109684063855
+      },
+      "fact": {
+        "extracted": 37,
+        "deduplicated": 36,
+        "reader_urls": 16,
+        "reader_ok": 10,
+        "counts": {
+          "supported": 17,
+          "reader_failed": 14,
+          "unsupported": 4,
+          "unknown": 1
+        }
+      }
+    },
+    {
+      "id": 25,
+      "topic": "Health",
+      "race": {
+        "comprehensiveness": 0.49756690997566905,
+        "insight": 0.5297360023208587,
+        "instruction_following": 0.5161290322580645,
+        "readability": 0.516489988221437,
+        "overall_score": 0.5160293504250407
+      },
+      "fact": {
+        "extracted": 59,
+        "deduplicated": 59,
+        "reader_urls": 21,
+        "reader_ok": 16,
+        "counts": {
+          "supported": 29,
+          "reader_failed": 8,
+          "unknown": 12,
+          "unsupported": 10
+        }
+      }
+    },
+    {
+      "id": 26,
+      "topic": "Health",
+      "race": {
+        "comprehensiveness": 0.4995239606474135,
+        "insight": 0.5319148936170213,
+        "instruction_following": 0.5179710144927536,
+        "readability": 0.5116140559857058,
+        "overall_score": 0.5177588264153457
+      },
+      "fact": {
+        "extracted": 36,
+        "deduplicated": 32,
+        "reader_urls": 20,
+        "reader_ok": 17,
+        "counts": {
+          "supported": 24,
+          "unknown": 5,
+          "reader_failed": 3
+        }
+      }
+    },
+    {
+      "id": 27,
+      "topic": "Health",
+      "race": {
+        "comprehensiveness": 0.49406108597285064,
+        "insight": 0.5173987450085566,
+        "instruction_following": 0.5176954732510288,
+        "readability": 0.5257043276212605,
+        "overall_score": 0.5118743087263549
+      },
+      "fact": {
+        "extracted": 44,
+        "deduplicated": 43,
+        "reader_urls": 19,
+        "reader_ok": 12,
+        "counts": {
+          "supported": 18,
+          "unsupported": 6,
+          "reader_failed": 14,
+          "unknown": 5
+        }
+      }
+    },
+    {
+      "id": 28,
+      "topic": "Health",
+      "race": {
+        "comprehensiveness": 0.4964255075779239,
+        "insight": 0.5242663656884876,
+        "instruction_following": 0.5361786319954777,
+        "readability": 0.5174825174825175,
+        "overall_score": 0.5179114334840188
+      },
+      "fact": {
+        "extracted": 49,
+        "deduplicated": 42,
+        "reader_urls": 18,
+        "reader_ok": 13,
+        "counts": {
+          "reader_failed": 7,
+          "supported": 26,
+          "unsupported": 7,
+          "unknown": 2
+        }
+      }
+    },
+    {
+      "id": 29,
+      "topic": "Literature",
+      "race": {
+        "comprehensiveness": 0.3813953488372093,
+        "insight": 0.4568345323741007,
+        "instruction_following": 0.4375,
+        "readability": 0.4721153846153846,
+        "overall_score": 0.433544763472619
+      },
+      "fact": {
+        "extracted": 20,
+        "deduplicated": 19,
+        "reader_urls": 16,
+        "reader_ok": 13,
+        "counts": {
+          "unsupported": 5,
+          "supported": 10,
+          "reader_failed": 3,
+          "unknown": 1
+        }
+      }
+    },
+    {
+      "id": 30,
+      "topic": "Literature",
+      "race": {
+        "comprehensiveness": 0.4946114577424844,
+        "insight": 0.520513536142897,
+        "instruction_following": 0.4998673388166623,
+        "readability": 0.4904679376083189,
+        "overall_score": 0.5056264605428725
+      },
+      "fact": {
+        "extracted": 32,
+        "deduplicated": 32,
+        "reader_urls": 18,
+        "reader_ok": 10,
+        "counts": {
+          "reader_failed": 15,
+          "supported": 10,
+          "unknown": 2,
+          "unsupported": 5
+        }
+      }
+    },
+    {
+      "id": 31,
+      "topic": "History",
+      "race": {
+        "comprehensiveness": 0.4683582089552238,
+        "insight": 0.5033362344067305,
+        "instruction_following": 0.4881477398015436,
+        "readability": 0.5017533606078316,
+        "overall_score": 0.4882341919024489
+      },
+      "fact": {
+        "extracted": 45,
+        "deduplicated": 43,
+        "reader_urls": 23,
+        "reader_ok": 11,
+        "counts": {
+          "reader_failed": 24,
+          "supported": 9,
+          "unsupported": 5,
+          "unknown": 5
+        }
+      }
+    },
+    {
+      "id": 32,
+      "topic": "History",
+      "race": {
+        "comprehensiveness": 0.5184804928131417,
+        "insight": 0.5233672857998802,
+        "instruction_following": 0.5040697674418605,
+        "readability": 0.4954155575273587,
+        "overall_score": 0.5150251706352883
+      },
+      "fact": {
+        "extracted": 59,
+        "deduplicated": 59,
+        "reader_urls": 19,
+        "reader_ok": 9,
+        "counts": {
+          "supported": 9,
+          "unknown": 13,
+          "unsupported": 6,
+          "reader_failed": 31
+        }
+      }
+    },
+    {
+      "id": 33,
+      "topic": "Hardware",
+      "race": {
+        "comprehensiveness": 0.48538177689469203,
+        "insight": 0.48650904033379694,
+        "instruction_following": 0.4984388305421516,
+        "readability": 0.5004324012683771,
+        "overall_score": 0.4912768025680732
+      },
+      "fact": {
+        "extracted": 65,
+        "deduplicated": 60,
+        "reader_urls": 24,
+        "reader_ok": 17,
+        "counts": {
+          "supported": 20,
+          "unknown": 18,
+          "unsupported": 4,
+          "reader_failed": 18
+        }
+      }
+    },
+    {
+      "id": 34,
+      "topic": "Hardware",
+      "race": {
+        "comprehensiveness": 0.4925586720091586,
+        "insight": 0.5224751897256276,
+        "instruction_following": 0.5220905172413793,
+        "readability": 0.5151141270820481,
+        "overall_score": 0.5138337878570404
+      },
+      "fact": {
+        "extracted": 42,
+        "deduplicated": 40,
+        "reader_urls": 20,
+        "reader_ok": 18,
+        "counts": {
+          "reader_failed": 4,
+          "unknown": 11,
+          "supported": 20,
+          "unsupported": 5
+        }
+      }
+    },
+    {
+      "id": 35,
+      "topic": "Industrial",
+      "race": {
+        "comprehensiveness": 0.5059672495142935,
+        "insight": 0.5183114341627061,
+        "instruction_following": 0.5166398282340311,
+        "readability": 0.5121097169536037,
+        "overall_score": 0.514346979422681
+      },
+      "fact": {
+        "extracted": 34,
+        "deduplicated": 34,
+        "reader_urls": 25,
+        "reader_ok": 18,
+        "counts": {
+          "reader_failed": 11,
+          "supported": 18,
+          "unsupported": 4,
+          "unknown": 1
+        }
+      }
+    },
+    {
+      "id": 36,
+      "topic": "Industrial",
+      "race": {
+        "comprehensiveness": 0.47872340425531923,
+        "insight": 0.5153241117439652,
+        "instruction_following": 0.5147488705819826,
+        "readability": 0.5155542986425339,
+        "overall_score": 0.5044933978764473
+      },
+      "fact": {
+        "extracted": 43,
+        "deduplicated": 41,
+        "reader_urls": 24,
+        "reader_ok": 13,
+        "counts": {
+          "supported": 19,
+          "reader_failed": 17,
+          "unsupported": 2,
+          "unknown": 3
+        }
+      }
+    },
+    {
+      "id": 37,
+      "topic": "Art & Design",
+      "race": {
+        "comprehensiveness": 0.4492063492063492,
+        "insight": 0.5228346456692913,
+        "instruction_following": 0.4875912408759125,
+        "readability": 0.47877758913412566,
+        "overall_score": 0.4877091639719964
+      },
+      "fact": {
+        "extracted": 25,
+        "deduplicated": 24,
+        "reader_urls": 18,
+        "reader_ok": 10,
+        "counts": {
+          "reader_failed": 12,
+          "unsupported": 4,
+          "supported": 7,
+          "unknown": 1
+        }
+      }
+    },
+    {
+      "id": 38,
+      "topic": "Art & Design",
+      "race": {
+        "comprehensiveness": 0.477425259304454,
+        "insight": 0.5210572175428406,
+        "instruction_following": 0.5298094652735095,
+        "readability": 0.5027322404371585,
+        "overall_score": 0.5076131934032984
+      },
+      "fact": {
+        "extracted": 62,
+        "deduplicated": 58,
+        "reader_urls": 23,
+        "reader_ok": 18,
+        "counts": {
+          "reader_failed": 16,
+          "supported": 29,
+          "unknown": 8,
+          "unsupported": 5
+        }
+      }
+    },
+    {
+      "id": 39,
+      "topic": "Games",
+      "race": {
+        "comprehensiveness": 0.4463492063492064,
+        "insight": 0.49237410071942445,
+        "instruction_following": 0.4482230392156863,
+        "readability": 0.49674363528715215,
+        "overall_score": 0.47311724507006686
+      },
+      "fact": {
+        "extracted": 47,
+        "deduplicated": 46,
+        "reader_urls": 19,
+        "reader_ok": 15,
+        "counts": {
+          "supported": 24,
+          "unsupported": 12,
+          "reader_failed": 6,
+          "unknown": 4
+        }
+      }
+    },
+    {
+      "id": 40,
+      "topic": "Crime & Law",
+      "race": {
+        "comprehensiveness": 0.48881355932203396,
+        "insight": 0.4820846905537459,
+        "instruction_following": 0.5299800133244503,
+        "readability": 0.5200770960488275,
+        "overall_score": 0.49977666828788947
+      },
+      "fact": {
+        "extracted": 29,
+        "deduplicated": 29,
+        "reader_urls": 21,
+        "reader_ok": 20,
+        "counts": {
+          "supported": 23,
+          "unsupported": 2,
+          "unknown": 3,
+          "reader_failed": 1
+        }
+      }
+    },
+    {
+      "id": 41,
+      "topic": "Entertainment",
+      "race": {
+        "comprehensiveness": 0.32458333333333333,
+        "insight": 0.5360491432266408,
+        "instruction_following": 0.3979289940828402,
+        "readability": 0.4367172050098879,
+        "overall_score": 0.4444910957320002
+      },
+      "fact": {
+        "extracted": 22,
+        "deduplicated": 22,
+        "reader_urls": 18,
+        "reader_ok": 17,
+        "counts": {
+          "supported": 16,
+          "unsupported": 1,
+          "unknown": 3,
+          "reader_failed": 2
+        }
+      }
+    },
+    {
+      "id": 42,
+      "topic": "Sports & Fitness",
+      "race": {
+        "comprehensiveness": 0.483445837351334,
+        "insight": 0.5210403272939801,
+        "instruction_following": 0.4984044096315637,
+        "readability": 0.5051364837100089,
+        "overall_score": 0.5032415080880347
+      },
+      "fact": {
+        "extracted": 44,
+        "deduplicated": 40,
+        "reader_urls": 21,
+        "reader_ok": 15,
+        "counts": {
+          "supported": 22,
+          "unsupported": 5,
+          "unknown": 2,
+          "reader_failed": 11
+        }
+      }
+    },
+    {
+      "id": 43,
+      "topic": "Software",
+      "race": {
+        "comprehensiveness": 0.49667341625687006,
+        "insight": 0.5312235094659509,
+        "instruction_following": 0.5116648992576882,
+        "readability": 0.5182930398641926,
+        "overall_score": 0.516544661080568
+      },
+      "fact": {
+        "extracted": 27,
+        "deduplicated": 26,
+        "reader_urls": 21,
+        "reader_ok": 19,
+        "counts": {
+          "supported": 21,
+          "reader_failed": 2,
+          "unknown": 1,
+          "unsupported": 2
+        }
+      }
+    },
+    {
+      "id": 44,
+      "topic": "Transportation",
+      "race": {
+        "comprehensiveness": 0.5172286031863653,
+        "insight": 0.5520102105934908,
+        "instruction_following": 0.5389365351629503,
+        "readability": 0.514398302515914,
+        "overall_score": 0.5327144868289249
+      },
+      "fact": {
+        "extracted": 24,
+        "deduplicated": 24,
+        "reader_urls": 19,
+        "reader_ok": 10,
+        "counts": {
+          "reader_failed": 11,
+          "unknown": 2,
+          "unsupported": 5,
+          "supported": 6
+        }
+      }
+    },
+    {
+      "id": 45,
+      "topic": "Religion",
+      "race": {
+        "comprehensiveness": 0.5281712307208057,
+        "insight": 0.538109756097561,
+        "instruction_following": 0.543778801843318,
+        "readability": 0.5374841168996188,
+        "overall_score": 0.5358825717651435
+      },
+      "fact": {
+        "extracted": 56,
+        "deduplicated": 54,
+        "reader_urls": 27,
+        "reader_ok": 23,
+        "counts": {
+          "reader_failed": 10,
+          "unknown": 5,
+          "unsupported": 11,
+          "supported": 28
+        }
+      }
+    },
+    {
+      "id": 46,
+      "topic": "Home & Hobbies",
+      "race": {
+        "comprehensiveness": 0.4895168641750228,
+        "insight": 0.54226426609704,
+        "instruction_following": 0.5195708901130762,
+        "readability": 0.5277519379844963,
+        "overall_score": 0.5214631873816423
+      },
+      "fact": {
+        "extracted": 29,
+        "deduplicated": 27,
+        "reader_urls": 22,
+        "reader_ok": 11,
+        "counts": {
+          "supported": 10,
+          "unknown": 3,
+          "reader_failed": 13,
+          "unsupported": 1
+        }
+      }
+    },
+    {
+      "id": 47,
+      "topic": "Travel",
+      "race": {
+        "comprehensiveness": 0.4522796352583587,
+        "insight": 0.5128205128205128,
+        "instruction_following": 0.5131106817554513,
+        "readability": 0.5100344036697249,
+        "overall_score": 0.49513366864983527
+      },
+      "fact": {
+        "extracted": 44,
+        "deduplicated": 44,
+        "reader_urls": 20,
+        "reader_ok": 13,
+        "counts": {
+          "reader_failed": 15,
+          "supported": 19,
+          "unsupported": 7,
+          "unknown": 3
+        }
+      }
+    },
+    {
+      "id": 48,
+      "topic": "Food & Dining",
+      "race": {
+        "comprehensiveness": 0.5350672121566336,
+        "insight": 0.535161949226729,
+        "instruction_following": 0.521068576149821,
+        "readability": 0.5249169435215947,
+        "overall_score": 0.5284306510590345
+      },
+      "fact": {
+        "extracted": 0,
+        "deduplicated": 0,
+        "reader_urls": 0,
+        "reader_ok": 0,
+        "counts": {}
+      }
+    },
+    {
+      "id": 49,
+      "topic": "Fashion & Beauty",
+      "race": {
+        "comprehensiveness": 0.5386516060713026,
+        "insight": 0.5253086419753087,
+        "instruction_following": 0.5543989254533244,
+        "readability": 0.5440831377807577,
+        "overall_score": 0.5378584643848289
+      },
+      "fact": {
+        "extracted": 48,
+        "deduplicated": 45,
+        "reader_urls": 21,
+        "reader_ok": 16,
+        "counts": {
+          "unknown": 10,
+          "supported": 18,
+          "reader_failed": 14,
+          "unsupported": 3
+        }
+      }
+    },
+    {
+      "id": 50,
+      "topic": "Social Life",
+      "race": {
+        "comprehensiveness": 0.4350424661843347,
+        "insight": 0.49562171628721546,
+        "instruction_following": 0.4867903316469927,
+        "readability": 0.5174537987679672,
+        "overall_score": 0.47978509585652446
+      },
+      "fact": {
+        "extracted": 0,
+        "deduplicated": 0,
+        "reader_urls": 0,
+        "reader_ok": 0,
+        "counts": {}
+      }
+    }
+  ]
+}

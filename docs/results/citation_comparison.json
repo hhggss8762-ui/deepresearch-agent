@@ -1,0 +1,45 @@
+{
+  "benchmark_commit": "f2735b5c3636759c22f9e936c0232de8bf545b67",
+  "question_ids": [
+    1,
+    21,
+    31
+  ],
+  "control": "用去掉证据引用的同一份报告正文，重建旧版按段落轮询附链接的规则。",
+  "treatment": "用同一份报告正文，保留项目当前代码能在已收集的检索摘录中找到支持片段的引用标记。",
+  "scope": "对比同稿引用规则。没有重跑旧研究工作流。没有做 Red–Blue 消融。",
+  "aggregate": {
+    "legacy": {
+      "extracted": 102,
+      "deduplicated": 102,
+      "supported": 4,
+      "unsupported": 31,
+      "unknown": 17,
+      "reader_failed": 46,
+      "unmatched_url": 4,
+      "judge_failed": 0,
+      "other": 0,
+      "judgeable": 35,
+      "citation_accuracy": 0.11428571428571428,
+      "judgeable_fraction": 0.3431372549019608,
+      "effective_citations_per_task": 1.3333333333333333,
+      "official_stat_eligible_tasks": 3
+    },
+    "grounded": {
+      "extracted": 90,
+      "deduplicated": 90,
+      "supported": 22,
+      "unsupported": 13,
+      "unknown": 11,
+      "reader_failed": 43,
+      "unmatched_url": 1,
+      "judge_failed": 0,
+      "other": 0,
+      "judgeable": 35,
+      "citation_accuracy": 0.6285714285714286,
+      "judgeable_fraction": 0.3888888888888889,
+      "effective_citations_per_task": 7.333333333333333,
+      "official_stat_eligible_tasks": 3
+    }
+  }
+}

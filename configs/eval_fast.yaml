@@ -1,0 +1,108 @@
+system:
+  name: DeepResearchAgent
+  version: 0.1.0
+  log_level: INFO
+  work_dir: ./outputs
+model:
+  backend: deepseek
+  temperature: 0.7
+  top_p: 1.0
+  max_tokens: 2048
+  max_retries: 3
+  retry_delay: 2.0
+  backend_sampling:
+    deepseek:
+      temperature: 0.7
+      max_tokens: 4096
+      top_p: 1.0
+    mimo:
+      temperature: 0.3
+      max_tokens: 4096
+      top_p: 1.0
+    modules:
+      planner:
+        temperature: 0.1
+        max_tokens: 1024
+      solver:
+        temperature: 0.3
+        max_tokens: 1024
+      summarizer:
+        temperature: 0.3
+        max_tokens: 1024
+      red_agent:
+        temperature: 0.3
+        max_tokens: 1024
+      blue_agent:
+        temperature: 0.3
+        max_tokens: 1024
+      judge:
+        temperature: 0.1
+        max_tokens: 1024
+      compressor:
+        temperature: 0.1
+        max_tokens: 1024
+  backend_mapping:
+    solver: deepseek
+    planner: deepseek
+    summarizer: deepseek
+    judge: deepseek
+    red_agent: deepseek
+    blue_agent: deepseek
+    compressor: deepseek
+orchestrator:
+  max_concurrent: 5
+  global_timeout_seconds: 120
+  max_replan_rounds: 3
+  max_sub_questions: 3
+  max_subagent_retries: 2
+planner:
+  max_search_rounds_per_subagent: 2
+  enable_replan: true
+  enable_completeness_check: true
+compressor:
+  max_context_length: 16000
+  output_reserve_tokens: 2048
+  l1_threshold: 0.6
+  l2_threshold: 0.8
+  l3_threshold: 0.95
+  embedding_model: all-MiniLM-L6-v2
+  enable_multilevel: true
+memory:
+  db_path: data/memory.db
+  max_entries: 10000
+  similarity_threshold_dup: 0.92
+  similarity_threshold_conflict: 0.65
+  evict_interval: 100
+  enable_vector_index: true
+adversarial:
+  enabled: false
+  max_rounds: 10
+  score_threshold: 9.5
+  delta_threshold: 0.2
+  save_logs: true
+evolution:
+  enabled: false
+  num_rounds: 20
+  batch_size: 32
+  group_size: 8
+  grpo_steps: 50
+  learning_rate: 5.0e-06
+  kl_coef: 0.01
+  lora_rank: 16
+  judge_ensemble_size: 3
+  held_out_calib_interval: 5
+  symbolic_learning_interval: 3
+tools:
+  web_search:
+    enabled: true
+    mock_mode: true
+    max_results: 10
+    snippet_max_tokens: 512
+  arxiv_reader:
+    enabled: true
+    max_papers: 5
+    abstract_max_tokens: 1024
+  code_sandbox:
+    enabled: false
+    timeout_seconds: 30
+    memory_limit_mb: 512

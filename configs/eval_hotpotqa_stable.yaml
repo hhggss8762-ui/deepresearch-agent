@@ -1,0 +1,122 @@
+system:
+  name: DeepResearchAgent
+  version: 0.1.0
+  log_level: INFO
+  work_dir: ./outputs
+
+model:
+  backend: openai
+  temperature: 0.5
+  top_p: 1.0
+  max_tokens: 1536
+  max_retries: 5
+  retry_delay: 3.0
+  backend_sampling:
+    openai:
+      temperature: 0.4
+      max_tokens: 2048
+      top_p: 1.0
+    modules:
+      planner:
+        temperature: 0.1
+        max_tokens: 1024
+      solver:
+        temperature: 0.2
+        max_tokens: 1024
+      summarizer:
+        temperature: 0.2
+        max_tokens: 2048
+      judge:
+        temperature: 0.1
+        max_tokens: 1024
+      red_agent:
+        temperature: 0.1
+        max_tokens: 1024
+      blue_agent:
+        temperature: 0.1
+        max_tokens: 1024
+      compressor:
+        temperature: 0.1
+        max_tokens: 1024
+  backend_mapping:
+    solver: openai
+    planner: openai
+    summarizer: openai
+    judge: openai
+    red_agent: openai
+    blue_agent: openai
+    compressor: openai
+
+orchestrator:
+  max_concurrent: 1
+  global_timeout_seconds: 240
+  max_replan_rounds: 1
+  max_sub_questions: 2
+  max_subagent_retries: 1
+
+planner:
+  max_search_rounds_per_subagent: 2
+  enable_replan: true
+  enable_completeness_check: true
+
+compressor:
+  max_context_length: 12000
+  output_reserve_tokens: 1536
+  l1_threshold: 0.6
+  l2_threshold: 0.8
+  l3_threshold: 0.95
+  embedding_model: all-MiniLM-L6-v2
+  enable_multilevel: true
+
+memory:
+  db_path: data/memory.db
+  max_entries: 10000
+  similarity_threshold_dup: 0.92
+  similarity_threshold_conflict: 0.65
+  evict_interval: 100
+  enable_vector_index: true
+
+adversarial:
+  enabled: false
+  max_rounds: 2
+  score_threshold: 9.5
+  delta_threshold: 0.2
+  save_logs: true
+
+evolution:
+  enabled: false
+  num_rounds: 20
+  batch_size: 32
+  group_size: 8
+  grpo_steps: 50
+  learning_rate: 5.0e-06
+  kl_coef: 0.01
+  lora_rank: 16
+  judge_ensemble_size: 3
+  held_out_calib_interval: 5
+  symbolic_learning_interval: 3
+
+tools:
+  web_search:
+    enabled: true
+    mock_mode: false
+    backend: bocha
+    api_endpoint: https://api.bocha.cn/v1/web-search
+    max_results: 5
+    snippet_max_tokens: 384
+  browser:
+    enabled: false
+  arxiv_reader:
+    enabled: false
+    max_papers: 3
+    abstract_max_tokens: 512
+  file_reader:
+    enabled: false
+  calculator:
+    enabled: false
+  notepad:
+    enabled: false
+  code_sandbox:
+    enabled: false
+    timeout_seconds: 30
+    memory_limit_mb: 512

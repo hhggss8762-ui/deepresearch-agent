@@ -1,0 +1,68 @@
+diff --git a/utils/deduplicate.py b/utils/deduplicate.py
+index b81dfa0..7f51093 100644
+--- a/utils/deduplicate.py
++++ b/utils/deduplicate.py
+@@ -120,7 +120,8 @@ def run(data, output_path, id_to_lang_map):
+ 
+ if __name__ == '__main__':
+ 
+-    multiprocessing.set_start_method('fork')
++    if 'fork' in multiprocessing.get_all_start_methods():
++        multiprocessing.set_start_method('fork')
+ 
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--output_path", type=str, required=True)
+@@ -158,4 +159,4 @@ if __name__ == '__main__':
+         data_splits = [data_to_process[i * part_size : (i + 1) * part_size] for i in range(n_total_process)]
+         run_partial = partial(run, output_path=output_path, id_to_lang_map=id_to_lang_map)
+         with multiprocessing.Pool(processes=n_total_process) as pool:
+-            results = pool.map(run_partial, data_splits)
+\ No newline at end of file
++            results = pool.map(run_partial, data_splits)
+diff --git a/utils/extract.py b/utils/extract.py
+index dd5bea1..5b64d36 100644
+--- a/utils/extract.py
++++ b/utils/extract.py
+@@ -154,7 +154,8 @@ def run(data, output_path, id_to_lang_map):
+ 
+ if __name__ == '__main__':
+ 
+-    multiprocessing.set_start_method('fork')
++    if 'fork' in multiprocessing.get_all_start_methods():
++        multiprocessing.set_start_method('fork')
+ 
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--output_path", type=str, required=True)
+@@ -200,4 +201,4 @@ if __name__ == '__main__':
+         data_splits = [data_to_process[i * part_size : (i + 1) * part_size] for i in range(n_total_process)]
+         run_partial = partial(run, output_path=output_path, id_to_lang_map=id_to_lang_map)
+         with multiprocessing.Pool(processes=n_total_process) as pool:
+-            results = pool.map(run_partial, data_splits)
+\ No newline at end of file
++            results = pool.map(run_partial, data_splits)
+diff --git a/utils/scrape.py b/utils/scrape.py
+index e58e1a1..52dd4bc 100644
+--- a/utils/scrape.py
++++ b/utils/scrape.py
+@@ -36,7 +36,7 @@ def scrape(citation_url):
+ 
+ 
+ if __name__ == '__main__':
+-    if platform.system() == 'Darwin':  
++    if platform.system() in ('Darwin', 'Windows'):
+         try:
+             multiprocessing.set_start_method('spawn')
+         except RuntimeError:
+diff --git a/utils/validate.py b/utils/validate.py
+index 8803d6a..dffae93 100644
+--- a/utils/validate.py
++++ b/utils/validate.py
+@@ -142,7 +142,7 @@ def validate(data, id_to_lang_map):
+ 
+ 
+ if __name__ == '__main__':
+-    if platform.system() == 'Darwin':  
++    if platform.system() in ('Darwin', 'Windows'):
+         try:
+             multiprocessing.set_start_method('spawn')
+         except RuntimeError:
